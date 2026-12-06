@@ -1,67 +1,66 @@
 # UIGen
 
-AI-powered React component generator with live preview.
+> AI-powered React component generator with live preview, virtual file system, and Monaco code editor.
 
-## Prerequisites
+![Next.js](https://img.shields.io/badge/Next.js-15-black)
+![React](https://img.shields.io/badge/React-19-61DAFB)
+![Prisma](https://img.shields.io/badge/ORM-Prisma-2D3748)
 
-- Node.js 18+
-- npm
+## Overview
 
-## Setup
+UIGen lets users describe React components in a chat interface, preview them live with hot reload, and inspect or edit the generated code in an in-browser Monaco editor—backed by a virtual file system so no generated files are written to disk.
 
-1. **Optional** Edit `.env` and add your Anthropic API key:
+## Key Features
 
-```
-ANTHROPIC_API_KEY=your-api-key-here
-```
-
-The project will run without an API key. Rather than using a LLM to generate components, static code will be returned instead.
-
-2. Install dependencies and initialize database
-
-```bash
-npm run setup
-```
-
-This command will:
-
-- Install all dependencies
-- Generate Prisma client
-- Run database migrations
-
-## Running the Application
-
-### Development
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000)
-
-## Usage
-
-1. Sign up or continue as anonymous user
-2. Describe the React component you want to create in the chat
-3. View generated components in real-time preview
-4. Switch to Code view to see and edit the generated files
-5. Continue iterating with the AI to refine your components
-
-## Features
-
-- AI-powered component generation using Claude
+- AI-powered React component generation using Claude (`@ai-sdk/anthropic`)
 - Live preview with hot reload
 - Virtual file system (no files written to disk)
-- Syntax highlighting and code editor
-- Component persistence for registered users
-- Export generated code
+- Monaco code editor with syntax highlighting
+- Component persistence for registered users (Prisma + SQLite)
+- Fallback static code mode when no `ANTHROPIC_API_KEY` is configured
 
 ## Tech Stack
 
-- Next.js 15 with App Router
-- React 19
-- TypeScript
-- Tailwind CSS v4
-- Prisma with SQLite
-- Anthropic Claude AI
-- Vercel AI SDK
+- **Framework:** Next.js 15, React 19, TypeScript
+- **AI:** Vercel AI SDK (`ai`), `@ai-sdk/anthropic`
+- **Editor & Preview:** `@monaco-editor/react`, `@babel/standalone`
+- **UI & Styling:** Tailwind CSS v4, Radix UI, `lucide-react`
+- **Database & Auth:** Prisma, `bcrypt`, `jose`
+- **Testing:** Vitest, Testing Library
+
+## Architecture / Workflow
+
+```text
+User Prompt → Chat UI → /api/chat (Claude / Static Fallback) → Virtual File System → Live Preview + Monaco Editor
+```
+
+## Installation & Setup
+
+Prerequisites: Node.js 18+ and npm.
+
+```bash
+npm run setup
+npm run dev
+```
+
+`npm run setup` installs dependencies, generates the Prisma client, and runs database migrations. Open `http://localhost:3000`.
+
+## Environment Variables
+
+Optional `.env`:
+- `ANTHROPIC_API_KEY` — Anthropic API key for Claude component generation. Without it, UIGen runs in static fallback mode.
+
+## Usage Examples
+
+1. Sign up or continue as an anonymous user.
+2. Describe the React component you want to create in the chat.
+3. View the generated component in the real-time preview.
+4. Switch to Code view to inspect and edit files, or iterate via chat.
+
+## Roadmap
+
+- [ ] Additional component export formats
+
+## License & Contributing
+
+Contributions and issues are welcome via pull requests.
