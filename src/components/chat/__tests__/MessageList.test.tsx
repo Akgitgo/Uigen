@@ -187,21 +187,13 @@ test("MessageList renders multiple messages in correct order", () => {
 
   const { container } = render(<MessageList messages={messages} />);
 
-  // Get all message containers in order
-  const messageContainers = container.querySelectorAll(".rounded-xl");
+  const messageRows = container.querySelectorAll(".flex.gap-3");
 
-  // Verify we have 4 messages
-  expect(messageContainers).toHaveLength(4);
-
-  // Check the content of each message in order
-  expect(messageContainers[0].textContent).toContain("First user message");
-  expect(messageContainers[1].textContent).toContain(
-    "First assistant response"
-  );
-  expect(messageContainers[2].textContent).toContain("Second user message");
-  expect(messageContainers[3].textContent).toContain(
-    "Second assistant response"
-  );
+  expect(messageRows).toHaveLength(4);
+  expect(messageRows[0].textContent).toContain("First user message");
+  expect(messageRows[1].textContent).toContain("First assistant response");
+  expect(messageRows[2].textContent).toContain("Second user message");
+  expect(messageRows[3].textContent).toContain("Second assistant response");
 });
 
 test("MessageList handles step-start parts", () => {
@@ -222,8 +214,7 @@ test("MessageList handles step-start parts", () => {
 
   expect(screen.getByText("Step 1 content")).toBeDefined();
   expect(screen.getByText("Step 2 content")).toBeDefined();
-  // Check that a separator exists (hr element)
-  const container = screen.getByText("Step 1 content").closest(".rounded-xl");
+  const container = screen.getByText("Step 1 content").closest(".flex.gap-3");
   expect(container?.querySelector("hr")).toBeDefined();
 });
 
@@ -243,18 +234,15 @@ test("MessageList applies correct styling for user vs assistant messages", () =>
 
   render(<MessageList messages={messages} />);
 
-  const userMessage = screen.getByText("User message").closest(".rounded-xl");
-  const assistantMessage = screen
+  const userBubble = screen.getByText("User message").closest(".rounded-2xl");
+  const assistantRow = screen
     .getByText("Assistant message")
-    .closest(".rounded-xl");
+    .closest(".flex.gap-3");
 
-  // User messages should have blue background
-  expect(userMessage?.className).toContain("bg-blue-600");
-  expect(userMessage?.className).toContain("text-white");
+  expect(userBubble?.className).toContain("bg-[#f5efe6]");
+  expect(userBubble?.className).toContain("text-neutral-800");
 
-  // Assistant messages should have white background
-  expect(assistantMessage?.className).toContain("bg-white");
-  expect(assistantMessage?.className).toContain("text-neutral-900");
+  expect(assistantRow?.className).toContain("justify-start");
 });
 
 test("MessageList handles empty content with parts", () => {
@@ -287,7 +275,7 @@ test("MessageList shows loading for assistant message with empty parts", () => {
   );
 
   // Check that exactly one "Generating..." text appears
-  const loadingText = container.querySelectorAll(".text-neutral-500");
+  const loadingText = container.querySelectorAll(".text-neutral-400");
   const generatingElements = Array.from(loadingText).filter(
     (el) => el.textContent === "Generating..."
   );

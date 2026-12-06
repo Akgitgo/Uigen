@@ -49,3 +49,8 @@ next-env.d.ts
 # database
 /prisma/dev.db
 /prisma/dev.db-journal
+
+# Local agent / browser / screenshot artifacts
+.claude/
+.playwright-mcp/
+*.png
